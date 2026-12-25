@@ -1,0 +1,21 @@
+name: daily forecast
+on:
+  schedule: [{cron: "0 7 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python forecast.py predict
+      - run: |
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git add data/forecasts.csv
+          git diff --cached --quiet || git commit -m "Daily forecast"
+          git push
