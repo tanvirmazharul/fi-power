@@ -14,7 +14,13 @@ logs each forecast, and scores it against reality and a "same as yesterday" base
 - Automation: GitHub Actions makes and commits a forecast every morning.
 
 ## Results
-Add the backtest output here, then the live error after two weeks or more.
+60-day walk-forward backtest, mean absolute error (EUR/MWh):
+
+| Method | Error |
+|---|---|
+| Model | 38.82 |
+| Same as yesterday | 63.84 |
+| Same as last week | 77.14 |
 
 ## Limitations
 One weather location, and no demand, nuclear outage or transmission data.
